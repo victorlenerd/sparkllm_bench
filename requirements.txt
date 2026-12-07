@@ -1,0 +1,11 @@
+
+# HTTP client for communicating with the local vLLM OpenAI-compatible API
+httpx>=0.27,<1.0
+
+# Data analysis and visualization (for upcoming experiment analysis)
+numpy>=1.26
+pandas>=2.2
+matplotlib>=3.8
+
+# JSON Schema validation (for validating benchmark result artifacts)
+jsonschema>=4.21

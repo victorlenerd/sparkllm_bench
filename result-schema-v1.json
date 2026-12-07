@@ -1,0 +1,21 @@
+{
+  "run_id": "001",
+  "timestamp": "2026-12-06T22:00:00Z",
+  "experiment": "001-baseline",
+  "model": "thinkingmachines/Inkling-2-Mini",
+  "configuration": {
+    "temperature": 0,
+    "stream": true
+  },
+  "metrics": {
+    "latency_seconds": 32.432,
+    "time_to_first_streamed_content_seconds": 0.203,
+    "completion_tokens": 1197,
+    "reasoning_tokens": 599,
+    "content_events": 231,
+    "reasoning_events": 286,
+    "output_throughput_tokens_per_second": 36.91,
+    "approx_tpot_ms": 26.95
+  },
+  "finish_reason": "stop"
+}

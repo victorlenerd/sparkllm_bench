@@ -1,0 +1,58 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+
+# IDE and editor
+.vscode/
+.idea/
+*.swp
+*.swo/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+temp/
+
+# Model weights and downloaded datasets
+models/
+checkpoints/
+datasets/
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# Profiling artifacts
+*.nsys-rep
+*.qdrep
+*.prof
+
+# Jupyter
+.ipynb_checkpoints/
