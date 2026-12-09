@@ -1,3 +1,6 @@
+from pathlib import Path
+from datetime import datetime, timezone
+
 import asyncio
 import json
 import time
@@ -6,6 +9,13 @@ import httpx
 
 URL = "http://127.0.0.1:8000/v1/chat/completions"
 MODEL = "thinkingmachines/Inkling-2-Mini"
+
+EXPERIMENT = "001-baseline"
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+RESULTS_DIR = Path(__file__).parent / "results"
+
+SCHEMA_PATH = PROJECT_ROOT / "result-schema-v1.json"
 
 async def benchmark():
     payload = {
@@ -93,6 +103,23 @@ async def benchmark():
         else None
     )
 
+    output_throughput = (
+        output_tokens / latency
+        if output_tokens is not None and latency > 0
+        else None
+    )
+
+    approx_tpot_ms = (
+        (latency - time_to_first_event) * 1000 / (output_tokens - 1)
+        if (
+            output_tokens is not None
+            and output_tokens > 1
+            and time_to_first_event is not None
+            and latency > time_to_first_event
+        )
+        else None
+    )
+
     print("\n=== Inference Baseline ===")
     print(f"Model: {MODEL}")
     print(f"Latency: {latency:.3f}s")
@@ -124,5 +151,44 @@ async def benchmark():
             f"{(latency - time_to_first_event) * 1000 / (output_tokens - 1):.2f} ms"
         )
 
+    result = {
+        "schema_version": "1.0",
+        "run_id": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S"),
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "experiment": EXPERIMENT,
+        "model": MODEL,
+        "configuration": {
+            "temperature": 0,
+            "stream": True,
+            "max_tokens": None,
+        },
+        "metrics": {
+            "latency_seconds": round(latency, 4),
+            "time_to_first_streamed_content_seconds": (
+                round(time_to_first_event, 4) if time_to_first_event is not None else None
+            ),
+            "completion_tokens": output_tokens,
+            "reasoning_tokens": reasoning_tokens,
+            "content_events": content_events,
+            "reasoning_events": reasoning_events,
+            "output_throughput_tokens_per_second": (
+                round(output_throughput, 2)
+                if output_throughput is not None else None
+            ),
+            "approx_tpot_ms": (
+                round(approx_tpot_ms, 2)
+                if approx_tpot_ms is not None else None
+            ),
+        },
+        "finish_reason": finish_reason,
+    }
+
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    result_path = RESULTS_DIR / f"run-{result['run_id']}.json"
+
+    with result_path.open("w") as f:
+        json.dump(result, f, indent=2)
+    
+    print(f"Results saved to: {result_path}")
 
 asyncio.run(benchmark())
