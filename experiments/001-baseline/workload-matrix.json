@@ -1,0 +1,43 @@
+
+{
+  "matrix_version": "1.0",
+  "experiment": "001-baseline",
+  "model": "thinkingmachines/Inkling-2-Mini",
+  "server": {
+    "engine": "vLLM",
+    "image": "vllm/vllm-openai:nightly"
+  },
+  "generation": {
+    "temperature": 0,
+    "stream": true,
+    "include_usage": true
+  },
+  "trial_protocol": {
+    "warmup_requests": 2,
+    "measured_requests": 10,
+    "concurrency": 1,
+    "sequential": true
+  },
+  "workloads": [
+    {
+      "id": "W001",
+      "target_input_tokens": 128,
+      "max_output_tokens": 128
+    },
+    {
+      "id": "W002",
+      "target_input_tokens": 128,
+      "max_output_tokens": 256
+    },
+    {
+      "id": "W003",
+      "target_input_tokens": 512,
+      "max_output_tokens": 128
+    },
+    {
+      "id": "W004",
+      "target_input_tokens": 512,
+      "max_output_tokens": 256
+    }
+  ]
+}

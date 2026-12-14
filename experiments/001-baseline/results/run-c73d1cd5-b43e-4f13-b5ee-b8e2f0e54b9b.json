@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "run_id": "c73d1cd5-b43e-4f13-b5ee-b8e2f0e54b9b",
+  "timestamp": "2026-12-10T03:26:45.028751+00:00",
+  "experiment": "001-baseline",
+  "workload_id": "manual-test",
+  "model": "thinkingmachines/Inkling-2-Mini",
+  "configuration": {
+    "temperature": 0,
+    "stream": true,
+    "max_tokens": 128
+  },
+  "metrics": {
+    "latency_seconds": 3.6831,
+    "time_to_first_event_seconds": 0.1666,
+    "completion_tokens": 128,
+    "reasoning_tokens": 126,
+    "content_events": 0,
+    "reasoning_events": 60,
+    "output_throughput_tokens_per_second": 34.75,
+    "approx_tpot_ms": 27.69,
+    "mean_inter_chunk_latency_ms": "59.60"
+  },
+  "finish_reason": "length"
+}

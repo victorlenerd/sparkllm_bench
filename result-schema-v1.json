@@ -9,7 +9,7 @@
   },
   "metrics": {
     "latency_seconds": 32.432,
-    "time_to_first_streamed_content_seconds": 0.203,
+    "time_to_first_event_seconds": 0.203,
     "completion_tokens": 1197,
     "reasoning_tokens": 599,
     "content_events": 231,
